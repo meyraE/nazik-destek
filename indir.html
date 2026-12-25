@@ -6,6 +6,34 @@
 <title>Nazik Widget · İndir</title>
 <meta name="description" content="Nazik Widget: rutinini ana ekranına koy, tikledikçe lalen açsın. iPhone, iPad ve Android için ücretsiz.">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Gelen telefonu tanır ve mağazasını kendiliğinden açar. Düğmeler her durumda sayfada kalır; bilgisayarda ikisi de görünür.
+  var gidis = (function () {
+    var ua = navigator.userAgent || "";
+    var android = /Android/.test(ua);
+    var ios = !android && (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
+    if (!android && !ios) return null;
+
+    var adres = android
+      ? "https://play.google.com/store/apps/details?id=com.beyribey.nazik"
+      : "https://apps.apple.com/tr/app/nazik-widget-rutin-takibi/id6838272075";
+    // Instagram (ve Facebook), iPhone'da App Store'u kendi tarayıcısının içinde açamıyor: adresi dışarıda açması istenir.
+    var icinde = ios && /Instagram|FBAN|FBAV|Barcelona/.test(ua);
+    if (icinde) adres = "instagram://extbrowser/?url=" + encodeURIComponent(adres);
+
+    // Mağazadan geri dönen yeniden gönderilmesin.
+    var gezinti = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    var dondu = !!gezinti && gezinti.type === "back_forward";
+    if (icinde && !dondu) {
+      // Instagram bu adresi yalnız böyle ya da dokununca dinliyor, koddan gelince yok sayıyor.
+      var yenile = document.createElement("meta");
+      yenile.httpEquiv = "refresh";
+      yenile.content = "0;url=" + adres;
+      document.head.appendChild(yenile);
+    }
+    return { magaza: android ? "android" : "ios", adres: adres, icinde: icinde, dondu: dondu };
+  })();
+</script>
 </head>
 <body>
 <main>
@@ -29,6 +57,7 @@
       <span class="store-big">Google Play'den indir</span>
     </a>
   </div>
+  <p class="soft" id="durum" role="status" hidden></p>
 
   <p class="soft">Widget eklemeyi bilmiyor musun? <a href="index.html">Kısa rehber burada.</a></p>
 
@@ -36,15 +65,24 @@
   <p class="soft">© 2026 Beyribey Bilişim</p>
 </main>
 <script>
-  // Ziyaretçinin telefonuna uyan mağazayı öne al.
-  var ua = navigator.userAgent || "";
-  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
-  var isAndroid = /Android/.test(ua);
-  var first = isAndroid ? "android" : (isIOS ? "ios" : null);
-  if (first) {
-    var el = document.getElementById(first);
-    el.classList.add("primary");
-    el.parentNode.insertBefore(el, el.parentNode.firstChild);
+  if (gidis) {
+    // Ziyaretçinin telefonuna uyan mağaza öne gelir.
+    var dugme = document.getElementById(gidis.magaza);
+    dugme.classList.add("primary");
+    dugme.parentNode.insertBefore(dugme, dugme.parentNode.firstChild);
+    dugme.href = gidis.adres;
+
+    var durum = document.getElementById("durum");
+    var ad = gidis.magaza === "ios" ? "App Store" : "Google Play";
+    durum.hidden = false;
+    durum.textContent = gidis.dondu ? "İndirmek için yukarıdaki düğmeye dokun." : ad + " açılıyor…";
+    if (!gidis.dondu) {
+      setTimeout(function () {
+        durum.textContent = ad + " açılmadıysa yukarıdaki düğmeye dokun." +
+          (gidis.icinde ? " Yine açılmazsa sağ üstteki ••• menüsünden sayfayı tarayıcıda aç." : "");
+      }, 2500);
+      if (!gidis.icinde) location.href = gidis.adres;
+    }
   }
 </script>
 </body>
