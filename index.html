@@ -3,64 +3,379 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nazik Widget · Destek</title>
-<link rel="stylesheet" href="style.css">
+<title>Destek | Nazik Widget</title>
+<meta name="description" content="Nazik Widget yardım sayfası: widget ekleme, rutin ve su, Hafif gün, Nazik Plus, abonelik iptali ve verilerin.">
+<meta name="theme-color" content="#fbf6f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1a1b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="ikon.png">
+<link rel="apple-touch-icon" href="ikon.png">
+<link rel="preload" href="yazi/newsreader-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?2">
+<script>
+  // Gelen telefonu tanır: yalnız onun cevapları görünür. Bilgisayarda ikisi de görünür, düğmeyle seçilir.
+  (function () {
+    var ua = navigator.userAgent || "";
+    var android = /Android/.test(ua);
+    var ios = !android && (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
+    if (android || ios) document.documentElement.dataset.telefon = android ? "android" : "ios";
+  })();
+</script>
 </head>
 <body>
-<main>
-  <header>
-    <img src="ikon.png" alt="Nazik Widget ikonu">
-    <div>
-      <h1>Nazik Widget</h1>
-      <p>Ana ekranda tikle, lalen açsın</p>
+<header class="ust">
+  <a class="marka" href="indir.html"><img src="ikon.png" alt="" width="34" height="34">Nazik Widget</a>
+  <nav class="sayfalar" aria-label="Sayfalar"><a href="indir.html">İndir</a><a href="index.html" aria-current="page">Destek</a><a href="gizlilik.html">Gizlilik</a></nav>
+</header>
+
+<main class="destek">
+  <div class="giris">
+    <h1>Takıldığın yer neresi?</h1>
+    <p>Konunu seç, soruna dokun; cevabı altında açılır. Bulamazsan bize yaz.</p>
+    <ul class="konular">
+      <li><a class="pembe" href="#widgetlar">Widget’lar</a></li>
+      <li><a class="yesil" href="#rutin">Rutin ve su</a></li>
+      <li><a class="lila" href="#plus">Nazik Plus</a></li>
+      <li><a class="bej" href="#veriler">Verilerin</a></li>
+      <li><a class="mektuba" href="#yaz">Bize yaz</a></li>
+    </ul>
+    <div class="telefon" id="telefon" hidden>
+      <span id="telefon-ad">Telefonun</span>
+      <div role="group" aria-labelledby="telefon-ad">
+        <button type="button" data-sec="ios" aria-pressed="false">iPhone, iPad</button>
+        <button type="button" data-sec="android" aria-pressed="false">Android</button>
+      </div>
     </div>
-  </header>
-
-  <p>Rutinini ana ekranına koyan nazik bir widget uygulaması. Sabah, gün içi ve akşam maddelerini widget'tan tikle; tikledikçe lalen açar.</p>
-
-  <h2>Widget nasıl eklenir? (iPhone, iPad)</h2>
-  <ol>
-    <li>Ana ekranda boş bir yere basılı tut.</li>
-    <li>Sol üstteki <b>Düzenle</b>'ye, sonra <b>Araç Takımı Ekle</b>'ye dokunup "Nazik" ara. (iOS 17'de Düzenle yerine <b>+</b> var.)</li>
-    <li>Bir boyut seç ve ekle. Kendi tasarımın için "Nazik Stüdyo"yu ekle, sonra widget'a basılı tut → Araç Takımını Düzenle → Tasarım.</li>
-  </ol>
-
-  <h2>Widget nasıl eklenir? (Android)</h2>
-  <ol>
-    <li>Ana ekranda boş bir yere basılı tut, <b>Widget'lar</b>a dokun.</li>
-    <li>Listede "Nazik Widget"ı bul; Bugünkü Rutinim, Çiçeğim, Su, Haftalık buket ya da Bahçem'i basılı tutup ana ekrana sürükle.</li>
-    <li>Ya da uygulamada <b>Stüdyo</b> sekmesindeki "+ Ekle" ile doğrudan ekle. Tema ve renk de oradan seçilir; tüm widget'lar birlikte değişir.</li>
-  </ol>
-
-  <h2>Sık sorulanlar</h2>
-  <div class="card">
-    <h2>Widget'taki tik uygulamaya yansımıyor</h2>
-    <p>Widget'lar sistem tarafından birkaç saniye içinde yenilenir. Uygulamayı bir kez açıp kapatmak da yeniler.</p>
-    <h2>Liste ne zaman sıfırlanıyor?</h2>
-    <p>Her gün Ayarlar'da seçtiğin saatte. Geç yatanlar için 04:00 iyi bir seçimdir.</p>
-    <h2>Verilerim nerede?</h2>
-    <p>Yalnızca telefonunda. Hesap yok, sunucu yok. Ayrıntılar: <a href="gizlilik.html">Gizlilik Politikası</a>.</p>
-    <h2>"Hafif gün" ne yapar?</h2>
-    <p>Zor bir günde listen birkaç küçük şeye iner, hatırlatmalar o gün susar. Yarın her şey yerine döner. Hangi maddelerin kalacağını Ayarlar'da maddeyi düzenlerken seçebilirsin. iPhone'daki 1.2 sürümünde bu düğmenin adı "Bugün az yeter".</p>
-    <h2>Kilo rakamlarını görmek istemiyorum</h2>
-    <p>Yolculuk ekranında "Rakamları gizle"yi aç; yalnızca ilerleme görünür.</p>
-    <h2>Su artık neden ml?</h2>
-    <p>1.2 ile bardağını ve şişeni ml olarak kendin seçersin. Eski şişe hedefin 500 ml'lik şişe sayılarak çevrildi; Su ekranından değiştirebilirsin.</p>
-    <h2>Nazik Plus nedir? Almam gerekir mi?</h2>
-    <p>Gerekmez. Rutin, bütün widget'lar, Stüdyo, su takibi, lalen ve bu ayın bahçesi ücretsiz. Nazik Plus isteğe bağlıdır: beş yeni çiçek, üç su manzarası, bütün ayların bahçesi ve bahçeni duvar kâğıdı yapmak.</p>
-    <h2>Aboneliğimi nasıl iptal ederim?</h2>
-    <p>iPhone'da Ayarlar → adın → Abonelikler → Nazik Plus. Android'de Google Play → profilin → Ödemeler ve abonelikler → Abonelikler. İptal etsen de ödediğin dönemin sonuna kadar açık kalır. Uygulamayı silmek aboneliği iptal etmez.</p>
-    <h2>Telefon değiştirdim, Nazik Plus görünmüyor</h2>
-    <p>Aynı mağaza hesabıyla girdiğinden emin ol, sonra Nazik Plus ekranının altındaki "Satın almayı geri yükle"ye dokun. Yeniden ödeme alınmaz.</p>
-    <h2>Para iadesi istiyorum</h2>
-    <p>İadeleri mağazalar yapar: iPhone için <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, Android için Google Play'deki sipariş geçmişin.</p>
+    <div class="lale" id="lale"><img src="lale/1.webp" alt="" width="173" height="343"></div>
   </div>
 
+  <div class="bolumler">
+
+    <section class="bolum pembe" id="widgetlar">
+      <h2>Widget’lar</h2>
+
+      <details id="widget-ekle">
+        <summary><span class="tik"></span><h3>Ana ekrana nasıl widget eklerim?</h3></summary>
+        <div class="cevap">
+          <div class="tel ios">
+            <p class="tel-ad">iPhone ve iPad</p>
+            <ol>
+              <li>Ana ekranda boş bir yere, simgeler titreyene kadar basılı tut.</li>
+              <li>Sol üstteki <b>Düzenle</b>’ye, sonra <b>Araç Takımı Ekle</b>’ye dokun. iOS 17’de Düzenle yerine <b>+</b> var.</li>
+              <li>“Nazik” diye ara, widget’ını ve boyunu seç, <b>Araç Takımı Ekle</b>’ye dokun.</li>
+            </ol>
+            <p>Seçeneklerin: Bugünkü Rutinim, Çiçeğim, Su, Haftalık buket, Bahçem, Nazik not, Yolculuk ve kendi tasarımın için Nazik Stüdyo.</p>
+          </div>
+          <div class="tel android">
+            <p class="tel-ad">Android</p>
+            <ol>
+              <li>Nazik’te <b>Stüdyo</b> sekmesini aç.</li>
+              <li>“Ana ekrana ekle” başlığının altında, istediğin widget’ın yanındaki <b>+&nbsp;Ekle</b>’ye dokun.</li>
+              <li>Telefonunun sorduğu soruyu onayla.</li>
+            </ol>
+            <p>Bu başlık sende yoksa ana ekranda boş bir yere basılı tut, <b>Widget’lar</b>’a dokun, Nazik Widget’ı bul ve istediğini ana ekrana sürükle.</p>
+            <p>Seçeneklerin: Bugünkü Rutinim, Çiçeğim, Su, Haftalık buket ve Bahçem.</p>
+          </div>
+        </div>
+      </details>
+
+      <details id="kilit-ekrani">
+        <summary><span class="tik"></span><h3>Kilit ekranına da ekleyebilir miyim?</h3></summary>
+        <div class="cevap">
+          <div class="tel ios">
+            <p class="tel-ad">iPhone ve iPad</p>
+            <p>Evet. Kilit ekranına basılı tut, <b>Özelleştir</b>’e, sonra <b>Araç Takımı Ekle</b>’ye dokun ve Nazik’i seç. Rutinini, çiçeğini, suyunu ya da günün notunu koyabilirsin.</p>
+            <p>iOS 18 ve sonrasında Denetim Merkezi’ne de <b>Su ekle</b> ve <b>Sıradakini tikle</b> düğmelerini ekleyebilirsin.</p>
+          </div>
+          <div class="tel android">
+            <p class="tel-ad">Android</p>
+            <p>Nazik’in Android widget’ları ana ekran için hazırlandı. Kilit ekranı için şimdilik bir widget’ımız yok.</p>
+          </div>
+        </div>
+      </details>
+
+      <details id="widget-yenilenmiyor">
+        <summary><span class="tik"></span><h3>Uygulama ile widget farklı şeyler gösteriyor</h3></summary>
+        <div class="cevap">
+          <p>Widget’ları telefonun kendisi yeniler, bu birkaç saniye sürebilir. Değişmezse Nazik’i bir kez aç.</p>
+          <p>Yine aynıysa widget’ı ana ekrandan kaldırıp yeniden ekle; listen ve tiklerin silinmez.</p>
+        </div>
+      </details>
+
+      <details id="renk">
+        <summary><span class="tik"></span><h3>Widget’ımın rengini nasıl değiştiririm?</h3></summary>
+        <div class="cevap">
+          <div class="tel ios">
+            <p class="tel-ad">iPhone ve iPad</p>
+            <p><b>Stüdyo</b> sekmesinde bir tasarım seç ya da <b>Yeni tasarım</b>’a dokun. Temasını, rengini, çiçeğini, yazısını ve neleri göstereceğini sen belirlersin.</p>
+            <p>Sonra ana ekrana <b>Nazik Stüdyo</b> widget’ını ekle, üstüne basılı tutup <b>Araç Takımını Düzenle</b>’ye dokun ve tasarımını seç.</p>
+          </div>
+          <div class="tel android">
+            <p class="tel-ad">Android</p>
+            <p><b>Stüdyo</b> sekmesinde temayı ve vurgu rengini seç. Rutin, çiçek ve buket widget’ların birlikte değişir; Su ve Bahçem kendi manzarasını gösterir.</p>
+          </div>
+        </div>
+      </details>
+
+      <details id="cicek">
+        <summary><span class="tik"></span><h3>Başka bir çiçek açsın istiyorum</h3></summary>
+        <div class="cevap">
+          <p>Ayarlar’da <b>Çiçeğim</b>’e dokun. Lalenin altı rengi ücretsiz; papatya, gelincik, şakayık, nergis ve ayçiçeği Nazik Plus’ta.</p>
+          <p>Yeni çiçeğin widget’larını, buketini ve bahçeni birlikte değiştirir. Eski günlerin kendi çiçeğiyle kalır.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="bolum yesil" id="rutin">
+      <h2>Rutin ve su</h2>
+
+      <details id="liste">
+        <summary><span class="tik"></span><h3>Listemi nasıl değiştiririm?</h3></summary>
+        <div class="cevap">
+          <p>Yeni bir şey eklemek için Ayarlar’da, bölümün altındaki <b>Madde ekle</b>’ye dokun. Listendeki bir maddeyi değiştirmek için üstüne dokun.</p>
+          <div class="tel ios">
+            <p class="tel-ad">iPhone ve iPad</p>
+            <p>Adını, rengini, simgesini ve hangi günler geleceğini seçebilirsin. Silmek ya da sırasını değiştirmek için sağ üstteki <b>Düzenle</b>’ye dokun.</p>
+          </div>
+          <div class="tel android">
+            <p class="tel-ad">Android</p>
+            <p>Adını, kısa notunu ve simgesini değiştirebilirsin. Sırasını <b>Yukarı</b> ve <b>Aşağı</b> ile ayarlar, <b>Sil</b> ile kaldırırsın.</p>
+          </div>
+        </div>
+      </details>
+
+      <details id="sifirlama">
+        <summary><span class="tik"></span><h3>Listem ne zaman sıfırlanıyor?</h3></summary>
+        <div class="cevap">
+          <p>Her gün, Ayarlar’daki <b>Yeni gün saati</b> gelince. Gece geç yatıyorsan 04:00 iyi bir seçim.</p>
+          <p>Tiklerin yeni güne boş başlar, geçen günün çiçeği bahçende kalır.</p>
+        </div>
+      </details>
+
+      <details id="hafif-gun">
+        <summary><span class="tik"></span><h3>Hafif gün nedir?</h3></summary>
+        <div class="cevap">
+          <p>Zor günler için. Dokununca listen birkaç küçük şeye iner, hatırlatmalar o gün susar. Yarın her şey yerine döner.</p>
+          <p><b>Bugün</b> sekmesinde, “Zor bir gün mü?” yazısının yanında durur. Fikrini değiştirirsen <b>Listemin tamamını göster</b>’e dokun. Listende yapılacak çok şey kalmadıysa görünmez.</p>
+          <p>Hangi maddelerin kalacağını sen seçebilirsin: Ayarlar’da maddeye dokun ve <b>Hafif günde de kalsın</b>’ı aç. Hiç seçmezsen her bölümden küçük bir şey kalır.</p>
+        </div>
+      </details>
+
+      <details id="hatirlatma">
+        <summary><span class="tik"></span><h3>Hatırlatmaları nasıl açarım, neden gelmiyor?</h3></summary>
+        <div class="cevap">
+          <p>Hatırlatmalar kapalı gelir. Rutin için Ayarlar’da <b>Rutin hatırlatması</b>’nı, su için su ekranında <b>Su hatırlatmaları</b>’nı aç. Aynı yerden kapatırsın.</p>
+          <p>Açık olduğu hâlde gelmiyorsa telefonunun iznine bak:</p>
+          <div class="tel ios">
+            <p class="tel-ad">iPhone ve iPad</p>
+            <p>Telefonun Ayarlar uygulamasında <b>Bildirimler</b>’e, sonra Nazik Widget’a dokun ve izin ver.</p>
+          </div>
+          <div class="tel android">
+            <p class="tel-ad">Android</p>
+            <p>Telefonun ayarlarında <b>Uygulamalar</b>’dan Nazik Widget’ı aç, <b>Bildirimler</b>’e izin ver.</p>
+          </div>
+          <p>Nazik bazen bilerek susar: bölümü bitirdiysen, su hedefin dolduysa, “Hafif gün” dediysen ya da bir haftadır uğramadıysan.</p>
+        </div>
+      </details>
+
+      <details id="su">
+        <summary><span class="tik"></span><h3>Su hedefimi ve bardağımı nasıl ayarlarım?</h3></summary>
+        <div class="cevap">
+          <p><b>Bugün</b> sekmesindeki su kartına, sonra <b>Hedef ve ölçüler</b>’e dokun. Günlük hedefini ve bardağının, kupanın, şişenin kaç ml olduğunu sen seçersin.</p>
+          <p>Eskiden şişeyle sayıyorsan hedefin, şişe başına 500 ml sayılarak çevrildi.</p>
+          <p>Nazik ne kadar su içmen gerektiğini söylemez. Emin değilsen ya da bir sağlık durumun varsa doktoruna sor.</p>
+        </div>
+      </details>
+
+      <details id="bahce">
+        <summary><span class="tik"></span><h3>Bahçem nasıl doluyor?</h3></summary>
+        <div class="cevap">
+          <p>Her gün bir çiçek. Tamamladığın gün tam açar, yarım kalan gün yarım açar; boş gün solmaz, tomurcuk kalır. Bahçen <b>Yolculuk</b> sekmesinde.</p>
+          <p>Bu ay ve geçen ay herkese açık. Daha eski aylar ve bahçeni duvar kâğıdı yapmak Nazik Plus’ta; hiçbir ayın silinmez.</p>
+        </div>
+      </details>
+
+      <details id="kilo">
+        <summary><span class="tik"></span><h3>Kilomu görmek istemiyorum</h3></summary>
+        <div class="cevap">
+          <p><b>Yolculuk</b> sekmesinde <b>Rakamları gizle</b>’yi aç, yalnızca ilerlemen görünür. Kilo yazmak zaten isteğe bağlı.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="bolum lila" id="plus">
+      <h2>Nazik Plus</h2>
+
+      <details id="plus-nedir">
+        <summary><span class="tik"></span><h3>İçinde ne var, almam gerekir mi?</h3></summary>
+        <div class="cevap">
+          <p>Gerekmez. Rutinin, bütün widget’lar, Stüdyo, lalen, su takibi, Hafif gün ve hatırlatmalar ücretsiz; reklam da yok.</p>
+          <p>Nazik Plus isteğe bağlı: beş yeni çiçek, üç su manzarası, bütün ayların bahçesi ve bahçeni duvar kâğıdı yapmak.</p>
+        </div>
+      </details>
+
+      <details id="odeme">
+        <summary><span class="tik"></span><h3>Nasıl ödeniyor, denemesi var mı?</h3></summary>
+        <div class="cevap">
+          <p>Aylık, yıllık ya da tek sefer. Aylık ve yıllık plan sen iptal edene kadar yenilenir; tek sefer bir kez ödenir, yenilenmez.</p>
+          <p>Nazik Plus’a ilk kez abone oluyorsan yıllık planın ilk 7 günü ücretsiz. Güncel fiyatları uygulamada, Ayarlar’daki <b>Nazik Plus</b> ekranında görürsün.</p>
+          <p>Satın alma senin mağaza hesabına bağlıdır, aileyle paylaşılmaz.</p>
+        </div>
+      </details>
+
+      <details id="iptal">
+        <summary><span class="tik"></span><h3>Aboneliğimi nasıl iptal ederim?</h3></summary>
+        <div class="cevap">
+          <p>Nazik’te Ayarlar’ı aç, <b>Nazik Plus</b>’a, sonra <b>Aboneliğimi yönet</b>’e dokun. Uygulama sende artık yoksa:</p>
+          <div class="tel ios">
+            <p class="tel-ad">iPhone ve iPad</p>
+            <p>Telefonun Ayarlar uygulamasında adına, <b>Abonelikler</b>’e, Nazik’e ve <b>Aboneliği İptal Et</b>’e dokun. Ücretsiz denemedeysen bunu deneme bitmeden en az 24 saat önce yap.</p>
+          </div>
+          <div class="tel android">
+            <p class="tel-ad">Android</p>
+            <p>Google Play’de profil resmine, <b>Ödemeler ve abonelikler</b>’e, sonra <b>Abonelikler</b>’e dokun. Nazik’i seç ve <b>Aboneliği iptal et</b>’e dokun. Ücretsiz denemedeysen deneme bitmeden iptal etmen yeter.</p>
+          </div>
+          <p>Ödediğin dönemin sonuna kadar Nazik Plus açık kalır. Uygulamayı silmek aboneliği iptal etmez.</p>
+        </div>
+      </details>
+
+      <details id="geri-yukle">
+        <summary><span class="tik"></span><h3>Telefon değiştirdim, Nazik Plus kapalı görünüyor</h3></summary>
+        <div class="cevap">
+          <div class="tel ios">
+            <p class="tel-ad">iPhone ve iPad</p>
+            <p>Yeni telefonda, satın alırken kullandığın Apple hesabıyla giriş yaptığından emin ol.</p>
+          </div>
+          <div class="tel android">
+            <p class="tel-ad">Android</p>
+            <p>Yeni telefonda, Google Play’e satın alırken kullandığın Google hesabıyla girdiğinden emin ol.</p>
+          </div>
+          <p>Sonra Ayarlar’da <b>Nazik Plus</b>’a dokun, ekranın altındaki <b>Satın almayı geri yükle</b>’ye bas. Yeniden ücret alınmaz.</p>
+          <p>iPhone’da alınan Nazik Plus Android’de, Android’de alınan da iPhone’da açılmaz; iki mağaza birbirinden ayrıdır.</p>
+        </div>
+      </details>
+
+      <details id="iade">
+        <summary><span class="tik"></span><h3>Para iadesi istiyorum</h3></summary>
+        <div class="cevap">
+          <div class="tel ios">
+            <p class="tel-ad">iPhone ve iPad</p>
+            <p>İadelere Apple bakar. <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> adresinde Apple hesabınla giriş yap, <b>Ücret iadesi talep etme</b>’yi ve Nazik’i seç.</p>
+          </div>
+          <div class="tel android">
+            <p class="tel-ad">Android</p>
+            <p>Satın almanın üstünden 48 saat geçmediyse Google’dan iste: <a href="https://support.google.com/googleplay/answer/15574897?hl=tr">Google Play iade sayfası</a>. 48 saat geçtiyse <a href="#yaz">bize yaz</a>.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="bolum bej" id="veriler">
+      <h2>Verilerin</h2>
+
+      <details id="gizlilik">
+        <summary><span class="tik"></span><h3>Yazdıklarımı kim görüyor?</h3></summary>
+        <div class="cevap">
+          <p>Yalnızca sen. Rutinin, suyun, kilon ve notların telefonunda durur. Nazik’in hesabı, sunucusu, reklamı ve analiz aracı yok. Ayrıntılar <a href="gizlilik.html">Gizlilik Politikası</a>’nda.</p>
+        </div>
+      </details>
+
+      <details id="yeni-telefon">
+        <summary><span class="tik"></span><h3>Yeni telefona geçersem listem gelir mi?</h3></summary>
+        <div class="cevap">
+          <p>Nazik’in hesabı ve sunucusu olmadığı için listeni biz taşıyamayız. Telefonunun kendi yedeği (iPhone’da iCloud, Android’de Google) açıksa ve yeni telefonu bu yedekten kurarsan Nazik’in verileri de gelebilir.</p>
+          <p>Eski telefonunu sıfırlamadan önce yenisinde Nazik’i açıp listene bak. iPhone ile Android arasında taşınmaz.</p>
+        </div>
+      </details>
+
+      <details id="bastan">
+        <summary><span class="tik"></span><h3>Baştan başlamak istiyorum</h3></summary>
+        <div class="cevap">
+          <p>Yalnızca listeni yenilemek için Ayarlar’ın en altındaki <b>Varsayılan rutine dön</b>’e dokun; bahçen ve geçmişin kalır.</p>
+          <div class="tel ios">
+            <p class="tel-ad">iPhone ve iPad</p>
+            <p>Her şeyi silmek için uygulamayı telefonundan kaldır.</p>
+          </div>
+          <div class="tel android">
+            <p class="tel-ad">Android</p>
+            <p>Her şeyi silmek için telefonun ayarlarında <b>Uygulamalar</b>’dan Nazik Widget’ı aç ve depolama bölümünden verilerini temizle.</p>
+          </div>
+          <p>Nazik Plus aboneliğin varsa onu <a href="#iptal">ayrıca iptal et</a>.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="mektup" id="yaz">
   <h2>Bize yaz</h2>
   <p>Bir sorun, öneri ya da hoşuna giden bir şey mi var? <a href="mailto:sumeyra@canliyayin.org">sumeyra@canliyayin.org</a></p>
+  <p class="not">Telefonunun modelini ve bir ekran görüntüsünü eklersen sorunu daha çabuk buluruz.</p>
+  <p class="not">Bu sayfa Nazik’in 1.2 ve sonrasını anlatıyor. Anlattıklarımızı telefonunda göremiyorsan önce <a href="indir.html">Nazik’i güncelle</a>.</p>
+    </section>
 
-  <nav><a href="indir.html">İndir</a><a href="index.html">Destek</a><a href="gizlilik.html">Gizlilik</a></nav>
-  <p class="soft">© 2026 Beyribey Bilişim</p>
+  </div>
 </main>
+
+<footer class="alt"><p>© 2026 Beyribey Bilişim</p><p>Son güncelleme: 26 Aralık 2026</p></footer>
+
+<script>
+  (function () {
+    var kok = document.documentElement;
+    var secim = document.getElementById("telefon");
+    var dugmeler = secim.querySelectorAll("button");
+
+    function goster() {
+      dugmeler.forEach(function (d) { d.setAttribute("aria-pressed", String(kok.dataset.telefon === d.dataset.sec)); });
+    }
+    dugmeler.forEach(function (d) {
+      d.addEventListener("click", function () {
+        // Seçili olana yeniden dokununca iki telefonun cevabı da görünür.
+        if (kok.dataset.telefon === d.dataset.sec) delete kok.dataset.telefon;
+        else kok.dataset.telefon = d.dataset.sec;
+        goster();
+      });
+    });
+    goster();
+    secim.hidden = false;
+
+    // Uygulamadaki gibi: okunan soru tiklenir, lale her tikte biraz daha açar.
+    var lale = document.getElementById("lale");
+    var asama = 1, gorunen = 1;
+    function ac() {
+      if (asama === 4) return;
+      asama += 1;
+      var no = asama;
+      var yeni = new Image(173, 343);
+      yeni.alt = "";
+      yeni.className = "gelen";
+      yeni.onload = function () {
+        if (no < gorunen) return;
+        gorunen = no;
+        var eskiler = Array.prototype.slice.call(lale.children);
+        lale.appendChild(yeni);
+        yeni.getBoundingClientRect();
+        yeni.className = "";
+        eskiler.forEach(function (e) {
+          e.className = "giden";
+          setTimeout(function () { e.remove(); }, 800);
+        });
+      };
+      yeni.src = "lale/" + no + ".webp";
+    }
+    document.querySelectorAll("details").forEach(function (soru) {
+      soru.addEventListener("toggle", function () {
+        if (!soru.open || soru.classList.contains("okundu")) return;
+        soru.classList.add("okundu");
+        ac();
+      });
+    });
+
+    // Bir soruya verilen bağlantı (…/#hafif-gun) o cevabı açık getirir.
+    function adresteki() {
+      var soru = document.getElementById(location.hash.slice(1));
+      if (soru && soru.tagName === "DETAILS") { soru.open = true; soru.scrollIntoView(); }
+    }
+    addEventListener("hashchange", adresteki);
+    adresteki();
+  })();
+</script>
 </body>
 </html>
