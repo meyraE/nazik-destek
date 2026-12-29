@@ -24,7 +24,10 @@
   }
   // Dar ekranda her sahne ortaya gelince akış yavaşlar: yazısı ve telefonu yarım kalmasın. Geniş ekranda birkaçı birden görünür, gerek yok.
   function dur(u) { return u - durak * Math.sin(2 * Math.PI * u) / (2 * Math.PI); }
-  function yer(p) { return kis((dur(dur((bas + p * yol + innerWidth / 2) / en - .5)) + .5) * en - innerWidth / 2, bas, bas + yol); }
+  function yer(p) {                                                        // baş ve son yerinden oynamaz, arada her sahnede bir soluk durulur
+    var u0 = (bas + innerWidth / 2) / en - .5, k = yol / en, u = dur(dur(u0 + p * k)) + (1 - p) * (u0 - dur(dur(u0))) + p * (u0 + k - dur(dur(u0 + k)));
+    return (u + .5) * en - innerWidth / 2;
+  }
   function yerles() {
     var r = gun.getBoundingClientRect(); hedef = kis(-r.top / Math.max(1, yol), 0, 1);
     gorunur = r.bottom > 0; tepe.classList.toggle("asagida", r.bottom < 70);
