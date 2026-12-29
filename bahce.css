@@ -29,6 +29,8 @@
 .karsilama h1 { margin: 0; font-family: var(--iri); font-weight: 600; font-size: clamp(2.6rem, calc(var(--boy) * .083), 6.4rem); line-height: .99; letter-spacing: -.018em; text-wrap: balance; }
 .karsilama > p { margin: 1em 0 0; font-size: clamp(1.05rem, calc(var(--boy) * .0215), 1.4rem); line-height: 1.42; max-width: 34ch; font-weight: 550; }
 .karsilama .magazalar-k { max-width: none; }
+.karsilama .var { margin-top: 1em; font-size: 1.02rem; }
+.var a { display: inline-block; padding: 8px 0; color: inherit; font-weight: 700; text-decoration-thickness: 1.5px; text-underline-offset: .22em; }
 .magazalar-k { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.3em 0 0; }
 .mag { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 26px; background: #fffaf4; color: #7a3648; font-size: 1.05rem; font-weight: 700; text-decoration: none; text-shadow: none; box-shadow: 0 6px 26px rgba(60, 20, 50, .22); transition: translate .2s; }
 .mag:hover { translate: 0 -2px; }
