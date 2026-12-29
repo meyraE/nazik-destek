@@ -16,8 +16,8 @@
     boy = serit.parentNode.clientHeight; en = Math.round(boy * .4803);
     serit.style.setProperty("--en", en + "px"); gun.style.setProperty("--en", en + "px");
     // Dar ekranda ilk karede yazı tek döşemeye sığar: ikinci döşemeden başlanır.
-    bas = innerWidth < en * 1.35 ? en : 0;
-    serit.querySelector(".karsilama").style.left = (bas + Math.max(24, en * (bas ? .06 : .10))) + "px";
+    var dar = innerWidth < en * 1.35; bas = akar && dar ? en : 0;
+    serit.querySelector(".karsilama").style.left = (bas + Math.max(24, en * (dar ? .06 : .10))) + "px";
     yol = en * anlar.length - bas - innerWidth;
     if (akar) gun.style.height = (yol + boy) + "px";
     durak = kis(1.5 - innerWidth / en * .5, 0, .6);

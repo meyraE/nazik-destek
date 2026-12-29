@@ -24,6 +24,7 @@
 .destek-s .bulunamadi { background: var(--acik); border-radius: 22px; padding: 22px; margin: 0 0 16px; }
 .destek-s .bolum h2, .destek-s .mektup h2 { font-family: var(--iri); font-weight: 600; font-size: 1.9rem; }
 .bolum[hidden], .bolum details[hidden] { display: none; }
+@media (min-width: 760px) { .bant.gece { background-position: center 90%; } }
 @media (min-width: 960px) { .destek-s .bolumler { grid-template-columns: 1fr 1fr; align-items: start; } .destek-s { padding: 40px 32px 70px; } .destek-s .mektup { grid-column: 1 / -1; } .tepe-s { padding-left: 28px; padding-right: 28px; } .bant-ic { padding-left: 32px; padding-right: 32px; } }
 
 /* gizlilik */
