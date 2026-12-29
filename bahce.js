@@ -132,6 +132,18 @@
   $("bastan").addEventListener("click", function () { yapilan = {}; ml = 0; [].forEach.call(kutu.children, function (b) { b.setAttribute("aria-checked", "false"); }); guncel(); suYaz(); });
   guncel(); suYaz();
 
+  /* ------------------------------------------------ sondaki film: yaklaşınca yüklenir; hareket ya da veri kısıtlıysa resmi kalır */
+  var film = $("film"), filmDugme = $("film-dur"), elle = false, tasarruf = navigator.connection && navigator.connection.saveData;
+  if (!sakin && !tasarruf && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) { film.pause(); return; }
+      if (!film.src) { film.src = innerWidth < 700 ? "bahce/film-k.mp4" : "bahce/film.mp4"; filmDugme.hidden = false; }
+      if (!elle) film.play().catch(function () {});
+    }, { rootMargin: "500px" }).observe(film);
+    filmDugme.addEventListener("click", function () { elle = !film.paused; if (elle) film.pause(); else film.play(); });
+    ["play", "pause"].forEach(function (o) { film.addEventListener(o, function () { filmDugme.classList.toggle("durdu", film.paused); filmDugme.setAttribute("aria-label", film.paused ? "Filmi oynat" : "Filmi durdur"); }); });
+  }
+
   /* ------------------------------------------------ stüdyo: uygulamadaki renkler (Shared/WidgetDesign.swift) */
   var TEMA = [["Krem", "#fbf6f0", "#4a3b3a", "#6b5653", "#b88e95"], ["Pudra", "#f9e6e7", "#4a3b3a", "#6b5653", "#b88e95"], ["Adaçayı", "#eaf1e6", "#3f4a3d", "#66735f", "#93a68e"], ["Lavanta", "#efeaf8", "#463b55", "#6e6380", "#a597bd"], ["Bej", "#f5ede2", "#4a3b3a", "#6b5653", "#bfa58c"], ["Beyaz", "#ffffff", "#4a3b3a", "#6b5653", "#b88e95"], ["Gece", "#2b2326", "#f6ede6", "#c9b6b0", "#8f7a7c"], ["Kakao", "#4a3b3a", "#fbf1e8", "#d8c3b8", "#a48a84"]];
   var RENK = [["Gül", "#d9808f", "#8c4a57", "rose"], ["Lavanta", "#9c86c4", "#6f5a99", "lavender"], ["Adaçayı", "#7e9a7a", "#56704f", "sage"], ["Altın", "#d9a441", "#9c6e1c", "gold"], ["Bordo", "#a34b5c", "#6e2c3a", "burgundy"], ["Mercan", "#e88a6f", "#b05a41", "coral"]];
