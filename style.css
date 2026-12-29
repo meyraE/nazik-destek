@@ -1,5 +1,11 @@
-/* Nazik'in web sayfaları: destek, indir, gizlilik.
-   Renkler ve bölüm tonları uygulamadakilerle aynı (iOS: Shared/Theme.swift). */
+/* Nazik'in web sayfaları: ana sayfa (bahce.css), destek, indir, gizlilik.
+   Renkler uygulamadakilerle aynı (iOS: App/Look.swift). */
+@font-face {
+  font-family: "Nazik Iri";
+  src: url("yazi/baslik-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
 @font-face {
   font-family: "Nazik Baslik";
   src: url("yazi/newsreader-500.woff2") format("woff2");
@@ -9,41 +15,48 @@
 
 :root {
   color-scheme: light dark;
-  --zemin: #fbf6f0;
-  --yazi: #4a3b3a;
-  --soluk: #6b5653;
+  --zemin: #ffffff;
+  --acik: #fdf6f7;
+  --hale: #f6d9dd;
+  --yazi: #3f3236;
+  --soluk: #6f5f64;
   --gul: #d9808f;
   --baglanti: #8c4a57;
   --halka: #a3757e;
-  --cizgi: rgba(74, 59, 58, .13);
+  --cizgi: rgba(63, 50, 54, .13);
   --kutu: #ffffff;
   --secili: #8c4a57;
   --secili-yazi: #ffffff;
-  --pembe: #f9e6e7;
-  --yesil: #e6eee1;
-  --lila: #ebe5f6;
-  --bej: #f3e9dc;
+  --pembe: #fbebee;
+  --yesil: #eff5ec;
+  --lila: #f2eefa;
+  --bej: #f4eef1;
+  --sari: #fdf4dd;
   --mektup: #8c4a57;
   --mektup-yazi: #fdf1f2;
   --baslik: "Nazik Baslik", ui-serif, "New York", Georgia, serif;
+  --iri: "Nazik Iri", "Nazik Baslik", ui-serif, "New York", Georgia, serif;
   --govde: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --zemin: #1f1a1b;
-    --yazi: #f3e9ea;
-    --soluk: #cbb9bb;
+    --zemin: #15121a;
+    --acik: #1c1722;
+    --hale: #3a2730;
+    --yazi: #f5eef1;
+    --soluk: #bcb0b8;
     --gul: #e39ba6;
     --baglanti: #f3c3ca;
     --halka: #a98088;
     --cizgi: rgba(243, 233, 234, .13);
-    --kutu: #2d2526;
+    --kutu: #211c27;
     --secili: #f3c3ca;
     --secili-yazi: #3a2429;
-    --pembe: #37272b;
-    --yesil: #293127;
-    --lila: #302b3d;
-    --bej: #342c24;
+    --pembe: #38272f;
+    --yesil: #232c24;
+    --lila: #2a253b;
+    --bej: #2b2532;
+    --sari: #3a3120;
     --mektup: #5b323c;
     --mektup-yazi: #fdf1f2;
   }
@@ -63,30 +76,14 @@ h1, h2, h3 { font-family: var(--baslik); font-weight: 500; letter-spacing: -.008
 h1 { margin: 0; font-size: clamp(2.35rem, 10.5vw, 3.4rem); line-height: 1.04; }
 :focus-visible { outline: 3px solid var(--baglanti); outline-offset: 3px; }
 
-/* Üç sayfanın ortak üstü ve altı */
-.ust {
-  display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap;
-  max-width: 1080px; margin: 0 auto; padding: 14px 20px;
-}
 .marka { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 650; border-radius: 10px; }
 .marka img { width: 34px; height: 34px; border-radius: 8px; display: block; }
 .sayfalar { display: flex; gap: 2px; margin: 0 -8px; }
 .sayfalar a { color: var(--soluk); text-decoration: none; font-size: .94rem; padding: 10px 8px; border-radius: 10px; }
 .sayfalar a:hover { color: var(--yazi); }
 .sayfalar [aria-current] { color: var(--yazi); text-decoration: underline; text-decoration-color: var(--gul); text-decoration-thickness: 2px; text-underline-offset: .4em; }
-.alt { max-width: 1080px; margin: 0 auto; padding: 8px 20px 40px; color: var(--soluk); font-size: .9rem; }
-.alt { display: flex; flex-wrap: wrap; gap: 2px 20px; }
-.alt p { margin: 0; }
 
 /* Destek */
-.destek { display: grid; gap: 28px; max-width: 1080px; margin: 0 auto; padding: 14px 20px 32px; }
-.giris { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: end; }
-.giris h1 { grid-column: 1; align-self: center; }
-.lale { grid-column: 2; grid-row: 1; position: relative; width: 78px; aspect-ratio: 173 / 343; margin-right: 6px; }
-.lale img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .7s ease; }
-.lale .gelen, .lale .giden { opacity: 0; }
-.giris > p, .konular, .telefon { grid-column: 1 / -1; }
-.giris > p { margin: 14px 0 0; color: var(--soluk); max-width: 34ch; }
 
 .konular { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
 .konular a {
@@ -98,7 +95,6 @@ h1 { margin: 0; font-size: clamp(2.35rem, 10.5vw, 3.4rem); line-height: 1.04; }
 .yesil { --ton: var(--yesil); }
 .lila { --ton: var(--lila); }
 .bej { --ton: var(--bej); }
-.konular .mektuba { --ton: var(--mektup); color: var(--mektup-yazi); }
 
 .telefon { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 22px; }
 .telefon[hidden] { display: none; }
@@ -162,34 +158,12 @@ html:not([data-telefon]) .tel + .tel { margin-top: .5em; }
 .mektup :focus-visible { outline-color: var(--mektup-yazi); }
 
 @media (min-width: 960px) {
-  .ust { padding: 22px 32px; }
-  .alt { padding: 8px 32px 48px; }
-  .destek { grid-template-columns: 336px minmax(0, 1fr); gap: 56px; padding: 20px 32px 40px; }
-  .giris { position: sticky; top: 28px; align-self: start; display: block; }
-  .giris h1 { font-size: 3.5rem; }
-  .giris > p { font-size: 1.05rem; }
-  .lale { width: min(150px, 17vh); margin: 34px 0 0 4px; }
   .bolum { padding: 26px 8px 12px; }
   .bolum h2 { padding: 0 20px 8px; font-size: 1.95rem; }
   .mektup { padding: 28px 28px 30px; }
   .mektup h2 { font-size: 1.95rem; }
-  .destek .bolum, .destek .mektup, .destek details { scroll-margin-top: 28px; }
 }
 
-/* İndir ve gizlilik: tek sütun */
-.sutun { max-width: 680px; margin: 0 auto; padding: 14px 20px 40px; }
-.sutun h2 { margin: 1.5em 0 .3em; font-size: 1.45rem; line-height: 1.25; }
-.sutun p { margin: 0 0 .8em; }
-.soluk { color: var(--soluk); font-size: .95rem; }
-.sutun h1 + .soluk { margin-top: 10px; }
-.kart { background: var(--bej); border-radius: 26px; padding: 4px 22px 12px; margin-top: 32px; }
-.kart h2 { margin-top: .8em; }
-
-.indir { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: center; }
-.indir > * { grid-column: 1 / -1; }
-.indir > h1 { grid-column: 1; }
-.indir > img { grid-column: 2; grid-row: 1; width: 92px; height: auto; }
-.indir > h1 + img + p { margin-top: 18px; }
 .magazalar { display: grid; gap: 12px; margin: 14px 0 18px; }
 .magaza { display: block; text-decoration: none; background: var(--kutu); color: var(--yazi); border-radius: 22px; padding: 14px 22px 16px; box-shadow: inset 0 0 0 1.5px var(--cizgi); }
 .magaza.one { background: var(--secili); color: var(--secili-yazi); box-shadow: none; }
@@ -198,6 +172,3 @@ html:not([data-telefon]) .tel + .tel { margin-top: .5em; }
 
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-
-/* Tek sütunlu sayfaların altı */
-.alt.tek { max-width: 680px; padding-left: 20px; padding-right: 20px; }

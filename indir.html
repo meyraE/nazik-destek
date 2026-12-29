@@ -2,9 +2,9 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>İndir | Nazik Widget</title>
-<meta name="description" content="Nazik Widget: rutinini ana ekranından takip et, tikledikçe çiçeğin açar. iPhone, iPad ve Android için ücretsiz.">
+<meta name="description" content="Nazik Widget: rutinini ana ekranından takip et. iPhone, iPad ve Android için ücretsiz.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="Nazik Widget">
@@ -14,14 +14,14 @@
 <meta property="og:image" content="https://nazik.beyribey.com.tr/onizleme.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Telefonun ana ekranında açan bir lale">
+<meta property="og:image:alt" content="Gün doğarken lale bahçesinde duran bir telefon">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbf6f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1f1a1b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#7d6ca6">
 <link rel="icon" href="ikon.png">
 <link rel="apple-touch-icon" href="ikon.png">
-<link rel="preload" href="yazi/newsreader-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?2">
+<link rel="preload" href="yazi/baslik-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?3">
+<link rel="stylesheet" href="sayfa.css?1">
 <script>
   // Gelen telefonu tanır ve mağazasını kendiliğinden açar. Düğmeler her durumda sayfada kalır; bilgisayarda ikisi de görünür.
   var gidis = (function () {
@@ -51,18 +51,16 @@
   })();
 </script>
 </head>
-<body>
-<header class="ust">
-  <a class="marka" href="indir.html"><img src="ikon.png" alt="" width="34" height="34">Nazik Widget</a>
-  <nav class="sayfalar" aria-label="Sayfalar"><a href="indir.html" aria-current="page">İndir</a><a href="index.html">Destek</a><a href="gizlilik.html">Gizlilik</a></nav>
+<body class="alt-sayfa indir-s">
+<header class="tepe-s">
+  <a class="marka" href="index.html"><img src="ikon.png" alt="" width="34" height="34">Nazik Widget</a>
+  <nav class="sayfalar" aria-label="Sayfalar"><a href="destek.html">Destek</a><a href="gizlilik.html">Gizlilik</a><a class="dolu" href="indir.html" aria-current="page">İndir</a></nav>
 </header>
-
-<main class="sutun indir">
-  <h1>Rutinini ana ekranından takip et</h1>
-  <img src="lale/4.webp" alt="" width="173" height="343">
-  <p>Sabah, gün içi ve akşam rutinini widget’tan tikle. Ücretsiz, reklamsız, hesap gerektirmez. Nazik Plus isteğe bağlı.</p>
-
-  <div class="magazalar">
+<main>
+  <div class="indir-yazi">
+    <h1>Rutinini ana ekranından takip et.</h1>
+    <p>Ücretsiz, reklamsız, hesap gerektirmez. Nazik Plus isteğe bağlı.</p>
+    <div class="magazalar">
     <a class="magaza" id="ios" href="https://apps.apple.com/tr/app/nazik-widget-rutin-takibi/id6838272075">
       <span class="magaza-kucuk">iPhone ve iPad için</span>
       <span class="magaza-buyuk">App Store’dan indir</span>
@@ -73,11 +71,10 @@
     </a>
   </div>
   <p class="soluk" id="durum" role="status" hidden></p>
-
-  <p class="soluk">Widget eklemeyi bilmiyor musun? <a href="index.html#widget-ekle">Kısa rehber burada.</a></p>
+    <div class="kare" id="kare"><img src="bahce/kare.svg" alt="Telefonunla okutunca indirme sayfasını açan karekod" width="132" height="132"><p>Bilgisayardaysan telefonunun kamerasıyla okut.</p></div>
+    <p class="kucuk-s"><a href="destek.html#widget-ekle">Widget nasıl eklenir?</a></p>
+  </div>
 </main>
-
-<footer class="alt tek"><p>© 2026 Beyribey Bilişim</p></footer>
 <script>
   if (gidis) {
     // Ziyaretçinin telefonuna uyan mağaza öne gelir.
